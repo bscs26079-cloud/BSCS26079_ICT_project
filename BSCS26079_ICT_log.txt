@@ -1,0 +1,105 @@
+ICT LAB 13 - DEVELOPMENT OF A RAG-BASED CHATBOT (PROTOTYPING PHASE)
+Roll number: bscs26079
+
+==================================================
+Task 1: Create your GitHub repository
+==================================================
+What I did: Created a new repository on GitHub to store all the files and deliverables of the ICT project. I ticked "Add a README file" while creating it.
+Settings or values used: Repository name = bscs26079_ICT_project, README added.
+Problems and fixes: None.
+Result: Repository created successfully.
+
+==================================================
+Task 2: Create a text file for your API keys
+==================================================
+What I did: Created a text file to keep all the API keys and credentials needed for the external services in one place. It is never uploaded to GitHub.
+Settings or values used: File name = api_keys.txt. Entries: GROQ_API_KEY, PINECONE_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+Problems and fixes: None.
+Result: A separate file now stores the required API credentials.
+
+==================================================
+Task 3: Create a Groq account and get an API key
+==================================================
+What I did: Created an account on Groq, opened the API Keys section and generated an API key so the chatbot can connect to the AI model.
+Settings or values used: Platform = Groq, API key name = ict-lab13.
+Problems and fixes: None.
+Result: Generated a Groq API key for the chatbot connection.
+
+==================================================
+Task 4: Create a Pinecone account and get an API key
+==================================================
+What I did: Created a Pinecone account and chose the free plan. Opened the API Keys section and copied an API key for storing and searching document embeddings.
+Settings or values used: Platform = Pinecone, Plan = Free, key saved in api_keys.txt.
+Problems and fixes: None.
+Result: Obtained the Pinecone API key needed to connect the vector database.
+
+==================================================
+Task 5: Create a Cloudflare account and get your Account ID and API token
+==================================================
+What I did: Created a Cloudflare account and opened the Workers AI section. Generated an API token, copied my Account ID and selected the embedding model from the model catalog.
+Settings or values used: Platform = Cloudflare Workers AI, embedding model = @cf/baai/bge-large-en-v1.5, vector dimensions = 1024.
+Problems and fixes: None.
+Result: Obtained the Cloudflare Account ID and API token and selected the required embedding model.
+
+==================================================
+Task 6: Open the notebook and set up the connections
+==================================================
+What I did: Uploaded the provided PDF_Chatbot.ipynb notebook to Google Colab and saved a copy in Google Drive. Replaced the placeholders in the code with my service credentials and set the Pinecone index name.
+Settings or values used: Notebook name = bscs26079_ICT_Lab13.ipynb, embedding model = @cf/baai/bge-large-en-v1.5, Pinecone index name = bscs26079-chunk500.
+Problems and fixes: None.
+Result: The notebook is configured with the connection details for Groq, Cloudflare and Pinecone.
+
+==================================================
+Task 7: Pass the PDF and create the embeddings
+==================================================
+What I did: Uploaded the provided PDF to Google Colab and extracted its text. Split the text into chunks using the default settings, created embeddings through Cloudflare Workers AI, created a Pinecone index and uploaded the chunks to it.
+Settings or values used: chunk_size = 500, chunk_overlap = 50, embedding model = @cf/baai/bge-large-en-v1.5, vector dimensions = 1024, index = bscs26079-chunk500, number of chunks = 1253.
+Problems and fixes: None.
+Result: The embeddings were created and all 1253 chunks were stored in the index bscs26079-chunk500.
+
+==================================================
+Task 8: Write your own system prompt
+==================================================
+What I did: Replaced the placeholder text in section 4 of the notebook with my own system prompt, covering the chatbot's role, how it must use the PDF context, its rules and the style of its answers. Then I ran the section 4 cell so the change took effect.
+Settings or values used: System prompt:
+"You are a PDF-based chatbot. Your job is to answer users questions using the information provided in the PDF context.
+Carefully read the provided context before answering. Use the relevant information from the PDF to generate accurate and meaningful responses. Do not rely on outside knowledge or make assumptions.
+If the answer cannot be found in the provided context clearly state that the information is not available in the document. Never invent facts or provide misleading information.
+Keep your answers clear, concise, and relevant to the users question. Use simple language, a polite and professional tone, and bullet points when necessary. Provide enough detail to explain the answer without making it unnecessarily long."
+Problems and fixes: None.
+Result: The system prompt was added successfully.
+
+==================================================
+Task 9: Create three indexes with different chunk settings
+==================================================
+What I did: Built three Pinecone indexes from the same PDF with different chunk settings. For setups A and C I changed chunk_size and chunk_overlap in the chunking cell, wrote down the number of chunks, changed the index name in both places in the Pinecone cell, created the index and uploaded the chunks. Setup B was already made in Task 7. Finally I checked the Pinecone dashboard to see all three indexes.
+Settings or values used:
+  Setup A (small): chunk_size = 200, chunk_overlap = 20, chunks = 3288, index = bscs26079-chunk200
+  Setup B (medium): chunk_size = 500, chunk_overlap = 50, chunks = 1253, index = bscs26079-chunk500
+  Setup C (large): chunk_size = 1000, chunk_overlap = 100, chunks = 638, index = bscs26079-chunk1000
+Problems and fixes: The Cloudflare usage limit ran out, so I had to wait a full day before continuing the lab.
+Result: All three indexes were created and their vectors were verified in Pinecone (3288, 1253 and 638 vectors).
+
+==================================================
+Task 10: Test all three indexes with the same question
+==================================================
+What I did: For each setup I pointed the index variable to that index using index = pc.Index("..."), re-ran the section 4 cell, launched the Gradio chat window in section 5 and asked the same question in a fresh chat. I copied each full answer into my report and closed the window with demo.close() before testing the next index. Then I wrote a comparison of the three answers.
+Settings or values used: Question = "What is a neural network, and how does it work?" Indexes tested: bscs26079-chunk200, bscs26079-chunk500, bscs26079-chunk1000.
+Problems and fixes: None.
+Result: Setup C (chunk size 1000) gave the most complete and clearest answer, covering forward propagation, prediction and learning from mistakes. Setup B was correct but shorter. Setup A mixed in unrelated numbers from a training example. No setup said it could not find the answer. My report contains the table, the comparison and my system prompt.
+
+==================================================
+Task 11: Clean your notebook before sharing
+==================================================
+What I did: Replaced my real API keys in the notebook with placeholders and checked that no cell output displays a key. Then I saved the notebook with File > Download > Download .ipynb.
+Settings or values used: Placeholders = YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY, YOUR_CLOUDFLARE_API_TOKEN, YOUR_CLOUDFLARE_ACCOUNT_ID. File name = bscs26079_ICT_Lab13.ipynb. (No real keys are written in this log.)
+Problems and fixes: None.
+Result: The notebook contains no real API keys and is ready to upload to GitHub.
+
+==================================================
+Task 12: Keep a log file
+==================================================
+What I did: Wrote this log file with an entry for every task I completed in the lab.
+Settings or values used: File name = bscs26079_ICT_log.txt.
+Problems and fixes: None.
+Result: Log file completed.
